@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 运行时数据目录（含学生数据，切勿提交）——默认生成于 ~/Workspace/Output/ytgrade_<exam_id>
+ytgrade_*/
+
+# IDE
+.idea/
+.vscode/

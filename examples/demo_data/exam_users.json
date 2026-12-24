@@ -1,0 +1,362 @@
+[
+ {
+  "user_id": 10000001,
+  "name": "赵一鸣",
+  "number": "202501010001",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 82.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000002,
+  "name": "钱思远",
+  "number": "202501010002",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 89.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000003,
+  "name": "孙晓彤",
+  "number": "202501010003",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 75.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000004,
+  "name": "李若溪",
+  "number": "202501010004",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 76.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000005,
+  "name": "周景行",
+  "number": "202501010005",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 76.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000006,
+  "name": "吴梦琪",
+  "number": "202501010006",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 85.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000007,
+  "name": "郑博文",
+  "number": "202501010007",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 83.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000008,
+  "name": "王梓涵",
+  "number": "202501010008",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 89.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000009,
+  "name": "冯子墨",
+  "number": "202501010009",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 72.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000010,
+  "name": "陈雨桐",
+  "number": "202501010010",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 89.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000011,
+  "name": "褚明轩",
+  "number": "202501010011",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 88.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000012,
+  "name": "卫舒婷",
+  "number": "202501010012",
+  "tradition_class_name": "计科2501",
+  "department_name": "计算机学院",
+  "score": 67.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000013,
+  "name": "蒋浩然",
+  "number": "202502010001",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 90.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000014,
+  "name": "沈嘉怡",
+  "number": "202502010002",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 75.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000015,
+  "name": "韩致远",
+  "number": "202502010003",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 83.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000016,
+  "name": "杨晨曦",
+  "number": "202502010004",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 81.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000017,
+  "name": "朱文昊",
+  "number": "202502010005",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 83.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000018,
+  "name": "秦语嫣",
+  "number": "202502010006",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 79.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000019,
+  "name": "许嘉豪",
+  "number": "202502010007",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 86.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000020,
+  "name": "何欣怡",
+  "number": "202502010008",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 83.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000021,
+  "name": "吕俊杰",
+  "number": "202502010009",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 98.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000022,
+  "name": "施雨萱",
+  "number": "202502010010",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 86.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000023,
+  "name": "张启航",
+  "number": "202502010011",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 77.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000024,
+  "name": "孔令仪",
+  "number": "202502010012",
+  "tradition_class_name": "计科2502",
+  "department_name": "计算机学院",
+  "score": 83.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000025,
+  "name": "曹逸凡",
+  "number": "202503010001",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 91.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000026,
+  "name": "严思彤",
+  "number": "202503010002",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 78.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000027,
+  "name": "华子轩",
+  "number": "202503010003",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 82.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000028,
+  "name": "金梦瑶",
+  "number": "202503010004",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 98.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000029,
+  "name": "魏晨曦",
+  "number": "202503010005",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 88.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000030,
+  "name": "陶然",
+  "number": "202503010006",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 98.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000031,
+  "name": "姜一诺",
+  "number": "202503010007",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 93.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000032,
+  "name": "戚安然",
+  "number": "202503010008",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 68.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000033,
+  "name": "谢子涵",
+  "number": "202503010009",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 84.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000034,
+  "name": "邹雨欣",
+  "number": "202503010010",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 80.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000035,
+  "name": "柏文博",
+  "number": "202503010011",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 83.0,
+  "status": 2,
+  "monitor_status": -1
+ },
+ {
+  "user_id": 10000036,
+  "name": "苏念",
+  "number": "202503010012",
+  "tradition_class_name": "软工2501",
+  "department_name": "计算机学院",
+  "score": 0.0,
+  "status": 0,
+  "monitor_status": -1
+ }
+]

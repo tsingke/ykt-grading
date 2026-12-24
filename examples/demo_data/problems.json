@@ -1,0 +1,34 @@
+{
+ "classroom_id": "DEMO_CLASS",
+ "exam_id": "DEMO_EXAM",
+ "university_id": "DEMO_UNIV",
+ "problems": [
+  {
+   "problem_id": 900028,
+   "index": 0,
+   "name": "基本",
+   "score": 10.0,
+   "type_text": "主观题",
+   "body_text": "（示例题干）简述函数重载的概念，并设计两个重载 swap 函数。",
+   "img_urls": []
+  },
+  {
+   "problem_id": 900029,
+   "index": 1,
+   "name": "程序阅读",
+   "score": 10.0,
+   "type_text": "主观题",
+   "body_text": "（示例题干）阅读 C++ 程序，写出运行输出。",
+   "img_urls": []
+  },
+  {
+   "problem_id": 900030,
+   "index": 2,
+   "name": "综合程序设计",
+   "score": 20.0,
+   "type_text": "主观题",
+   "body_text": "（示例题干）设计整型数组类 CArray。",
+   "img_urls": []
+  }
+ ]
+}
