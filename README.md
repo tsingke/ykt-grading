@@ -217,6 +217,8 @@ ykt-grading/
 │   ├── yt_common.py                # 浏览器桥 / HTML 清洗 / JSON 工具
 │   ├── excel_subjective.py         # 主观题批阅成绩表生成
 │   └── excel_midterm.py            # 期中考试成绩总表生成
+├── web/                            # GitHub Pages 站点（index.html / styles.css / app.js / assets）
+├── .github/workflows/pages.yml     # GitHub Actions：自动部署 web/ 到 GitHub Pages
 ├── assets/                         # README 配图
 └── examples/
     ├── demo_data/                  # 虚构演示数据（离线可跑）
