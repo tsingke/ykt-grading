@@ -122,8 +122,10 @@
     lb.classList.remove('open');
     document.body.style.overflow = '';
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.shot img'), function (img) {
-    img.parentElement.addEventListener('click', function () { openLb(img.getAttribute('src'), img.getAttribute('alt')); });
+  Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (shot) {
+    var img = shot.querySelector('img');
+    if (!img) return;
+    shot.addEventListener('click', function () { openLb(img.getAttribute('src'), img.getAttribute('alt')); });
   });
   if (lb) {
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
