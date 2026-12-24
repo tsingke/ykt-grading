@@ -263,9 +263,16 @@
       </div>
       <div class="reveal d1">
         <div class="quote-big">
-          <div class="q-label">满分评语 · 统一口径</div>
-          <div class="q-text">作答很好，再接再厉！</div>
-          <div class="q-sub">全卷所有满分答卷使用同一句，便于批量核对</div>
+          <div class="q-label">满分评语 · 简洁多元</div>
+          <div class="q-text" id="qText">作答很好，再接再厉！</div>
+          <div class="q-sub">8–12 字 · 评语池轮换 · 不机械重复</div>
+          <div class="q-pool">
+            <span>完成得很棒，继续保持！</span>
+            <span>思路清晰，完成出色！</span>
+            <span>掌握扎实，继续加油！</span>
+            <span>理解到位，值得肯定！</span>
+            <span>回答完整，做得不错！</span>
+          </div>
         </div>
         <div class="bubble"><span class="b-tag">非满分</span>整体输出正确；第二个对象是拷贝构造，应输出「+拷贝构造函数被调用」，注意区分，加油！</div>
         <div class="bubble"><span class="b-tag orange">非满分</span>构造、深拷贝、修改与析构都完整；友元比较函数只有声明没有定义，补上「分别求元素和再比较」的实现即可，加油！</div>
@@ -336,7 +343,7 @@
           <div class="tab-pane active" id="t1"><pre><span class="cmt"># 在 Claude Code 里这样对它说</span>
 帮我批阅雨课堂这份期中试卷：
 <span class="str">https://changjiang.yuketang.cn/subject?type=7&amp;classroom=&lt;班级ID&gt;&amp;exam_id=&lt;考试ID&gt;&amp;university_id=&lt;学校ID&gt;</span>
-满分评语用「作答很好，再接再厉！」，非满分写简洁专业评语并鼓励；
+满分评语简洁多元、带鼓励（如「作答很好，再接再厉！」），非满分写简洁专业评语并鼓励；
 批完导出主观题批阅成绩表和期中成绩表。</pre></div>
           <div class="tab-pane" id="t2"><pre><span class="cmt"># 1) 登录会话</span>
 <span class="cmd">export</span> AGENT_BROWSER_SESSION="yuketang-grade"

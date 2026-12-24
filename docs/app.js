@@ -88,6 +88,25 @@
     chartCards.forEach(function (el) { el.classList.add('go'); });
   }
 
+  // ---------- full-score comment rotator ----------
+  var qText = document.getElementById('qText');
+  if (qText && !reduceMotion) {
+    var qPool = ['作答很好，再接再厉！', '完成得很棒，继续保持！', '思路清晰，完成出色！',
+                 '掌握扎实，继续加油！', '回答完整，做得不错！', '理解到位，值得肯定！',
+                 '答得不错，再接再厉！', '完成度很高，继续保持！', '思路正确，继续保持！',
+                 '基础扎实，做得不错！', '回答准确，继续加油！', '表现很好，继续加油！'];
+    var qi = 0;
+    var swap = function () {
+      qText.style.opacity = '0';
+      setTimeout(function () {
+        qi = (qi + 1) % qPool.length;
+        qText.textContent = qPool[qi];
+        qText.style.opacity = '1';
+      }, 280);
+    };
+    setInterval(swap, 3200);
+  }
+
   // ---------- lightbox ----------
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightboxImg');
