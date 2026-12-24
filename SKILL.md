@@ -3,6 +3,8 @@ name: ykt-grading
 description: 雨课堂（长江雨课堂）期中/期末考试主观题批阅与成绩导出全流程。当用户提到「雨课堂」「主观题批改」「批阅学生试卷/期中试卷」「给试卷打分写评语」「按班级学号导出期中成绩表」「把客观题题型得分和总分做成 Excel」「统计考试分数」或给出 changjiang.yuketang.cn 的 subject / papersummary / classroom_id / exam_id 链接时，必须使用本技能。覆盖：扫码登录会话、拉取题目与学生答卷、按题型与老师口径打分写评语、批量提交、核验、同步老师手动改分，以及导出规范美观的主观题批阅成绩表与期中成绩总表（含单选/填空/主观各题、按班级学号排序、统计表与重点标注）。
 ---
 
+> **制作信息**：作者 张庆科（GitHub [@tsingke](https://github.com/tsingke)）｜《面向对象程序设计》课程 ｜ MIT License · 2026 ｜ 项目主页：https://github.com/tsingke/ykt-grading
+
 # 雨课堂期中考试主观题批阅与成绩导出
 
 一套经过真实课堂验证的全流程：通过 `agent-browser` 复用已登录的雨课堂会话，直接调用页面同源接口
@@ -191,3 +193,14 @@ $Y export-midterm $C \
 - `references/case_study.md` — 匿名化案例：考试结构、统计结果、调分规则与踩坑复盘
 - `scripts/ytgrade.py` — 一站式 CLI（pull / submit / sync / verify / fetch-exam-details / export-subjective / export-midterm）
 - `scripts/excel_subjective.py`、`scripts/excel_midterm.py`、`scripts/yt_common.py` — Excel 生成与公共工具
+
+
+## 制作信息
+
+- **作者**：张庆科（GitHub：[@tsingke](https://github.com/tsingke)）
+- **课程**：《面向对象程序设计》
+- **项目主页**：https://github.com/tsingke/ykt-grading
+- **在线介绍页**：https://tsingke.github.io/ykt-grading/
+- **版本**：v1.0.0（2026-12）
+- **许可**：MIT License
+- **说明**：本项目由真实课堂期中批阅流程沉淀并完成脱敏开源；仓库与示例数据不含任何学生个人信息。

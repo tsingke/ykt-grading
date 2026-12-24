@@ -12,6 +12,7 @@
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-d97706.svg?style=flat-square)](https://claude.ai/code)
 [![agent-browser](https://img.shields.io/badge/Browser-agent--browser-2563eb.svg?style=flat-square)](https://github.com/vercel-labs/agent-browser)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-0ea5e9.svg?style=flat-square)](#贡献)
+[![Website](https://img.shields.io/badge/Website-ykt--grading-0071e3.svg?style=flat-square)](https://tsingke.github.io/ykt-grading/)
 
 </div>
 
@@ -277,6 +278,14 @@ ykt-grading/
 
 欢迎 Issue / PR 补充：更多题型评分细则、其他课程评语模板、Linux/Windows 适配、额外统计报表等。
 
+## 制作信息
+
+- **作者**：张庆科 · GitHub [@tsingke](https://github.com/tsingke)
+- **课程**：《面向对象程序设计》
+- **项目主页**：https://github.com/tsingke/ykt-grading
+- **在线介绍页**：https://tsingke.github.io/ykt-grading/
+- **版本**：v1.0.0（2026-12）
+
 ## License
 
-[MIT](LICENSE) © 2026 ykt-grading contributors
+[MIT](LICENSE) © 2026 张庆科 (tsingke)

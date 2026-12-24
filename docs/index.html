@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ykt-grading — 雨课堂期中考试主观题批阅 Skill</title>
+<meta name="description" content="ykt-grading：用 Claude Code 一站式完成雨课堂期中考试主观题批阅、核验、成绩统计与 Excel 导出。扫码登录 → 拉卷 → 打分写评语 → 批量提交 → 全量核验 → 规范成绩表。">
+<meta name="theme-color" content="#f5f5f7">
+<meta property="og:title" content="ykt-grading — 雨课堂期中考试主观题批阅 Skill">
+<meta property="og:description" content="把期中批阅，做成一件优雅的事。Claude Code Skill：主观题批阅、核验、统计与 Excel 导出全流程。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tsingke.github.io/ykt-grading/">
+<meta property="og:image" content="https://tsingke.github.io/ykt-grading/assets/banner.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ======================= NAV ======================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="ykt-grading 首页">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#30d158"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg1)"/><path d="M18 34l10 10 18-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ykt-grading</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">特性</a>
+      <a href="#workflow">流程</a>
+      <a href="#data">数据</a>
+      <a href="#rubric">评分</a>
+      <a href="#gallery">预览</a>
+      <a href="#quickstart">快速开始</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn-ghost" href="https://github.com/tsingke/ykt-grading" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="container">
+    <span class="hero-chip"><span class="pulse"></span>Claude Code Skill · 雨课堂主观题批阅与成绩导出</span>
+    <h1>把期中批阅，<br><span class="grad">做成一件优雅的事。</span></h1>
+    <p class="lede">ykt-grading 让 Claude 接管雨课堂主观题的批阅全流程：扫码登录、拉取答卷、按口径打分写评语、批量提交、逐份核验，并把成绩表规范地导出为 Excel。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#quickstart">快速开始 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-secondary" href="https://github.com/tsingke/ykt-grading" target="_blank" rel="noopener">在 GitHub 查看 ↗</a>
+    </div>
+    <div class="hero-meta"><b>MIT License</b> · Python 3.10+ · agent-browser · openpyxl</div>
+
+    <div class="hero-shot reveal">
+      <div class="window">
+        <div class="window-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="window-url">changjiang.yuketang.cn · 雨课堂 · 主观题批改</span>
+        </div>
+        <div class="window-body"><img src="assets/preview-midterm.png" alt="期中考试成绩表预览（演示数据）" loading="lazy"></div>
+      </div>
+      <div class="float-card fc1"><span class="ok">✓</span> 全量核验 · 0 差异</div>
+      <div class="float-card fc2">304 份待批答卷 · 一次批完</div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= STATS STRIP ======================= -->
+<section class="stats-strip" aria-label="实测数据">
+  <div class="container">
+    <div class="grid reveal">
+      <div class="strip-item"><div class="strip-num"><span data-count="128">0</span></div><div class="strip-label">实测学生（一次真实期中）</div></div>
+      <div class="strip-item"><div class="strip-num"><span data-count="304">0</span></div><div class="strip-label">份待批答卷 · 一次批完</div></div>
+      <div class="strip-item"><div class="strip-num"><span data-count="7">0</span></div><div class="strip-label">个 CLI 子命令</div></div>
+      <div class="strip-item"><div class="strip-num"><span data-count="0">0</span><span class="unit">差异</span></div><div class="strip-label">全量分数 / 评语核验</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FEATURES ======================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Features</span>
+      <h2>为真实课堂打磨的<br>每一个细节。</h2>
+      <p>不是演示原型，而是一套从真实期中批阅中沉淀出来的流程：稳定、可校验、可复用，并且对用户友好。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card reveal">
+        <div class="f-icon t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7v4M15 7v4M7 11h10v3a5 5 0 0 1-10 0v-3ZM12 19v2.5"/></svg></div>
+        <h3>接口直连，不怕误触</h3>
+        <p>绕过「极速打分」的自动提交陷阱，直接同源接口提交分数与评语——可控、可覆盖、可重复。</p>
+      </article>
+      <article class="feature-card reveal d1">
+        <div class="f-icon t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5v-16Z"/><path d="M19 19v2H7.5"/><path d="M9 8h6M9 12h4"/></svg></div>
+        <h3>评分口径可复用</h3>
+        <p>分档锚点、特殊规则、评语公式与真实评语库都在 <code>references/</code> 中，换一套题也能快速对齐。</p>
+      </article>
+      <article class="feature-card reveal d2">
+        <div class="f-icon t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2.2 2.2L15.5 9.5"/></svg></div>
+        <h3>全量核验，0 差异</h3>
+        <p><code>verify</code> 逐条比对本地评分表与后台实际值——分数、评语全部一致才算通过。</p>
+      </article>
+      <article class="feature-card reveal d3">
+        <div class="f-icon t-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 11.5l2 2 3.5-3.5"/></svg></div>
+        <h3>保留老师手动改分</h3>
+        <p>导出数据以雨课堂后台最新结果为准；老师批阅中的手动调整不会被本地表覆盖。</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="f-icon t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></svg></div>
+        <h3>两份规范 Excel</h3>
+        <p>主观题批阅表（4 表）+ 期中成绩总表（4 表）：冻结表头、筛选、条件底色、自动统计，开箱即用。</p>
+      </article>
+      <article class="feature-card reveal d1">
+        <div class="f-icon t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M9.5 20V5M15 20v-6M20.5 20H3.5"/></svg></div>
+        <h3>客观题题型汇总</h3>
+        <p>逐学生抓取试卷结果，按题型汇总单选 / 填空 / 主观得分，自动校验「客观 + 主观 = 总分」。</p>
+      </article>
+      <article class="feature-card reveal d2">
+        <div class="f-icon t-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16m0 0l-3-3m3 3l3-3M17 20V4m0 0l-3 3m3-3l3 3"/></svg></div>
+        <h3>按班级 → 学号排序</h3>
+        <p>总表按班级顺序、学号升序输出；支持自定义班级顺序和任意题名，适配不同学期。</p>
+      </article>
+      <article class="feature-card reveal d3">
+        <div class="f-icon t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>脱敏 · 安全</h3>
+        <p>仓库不含任何真实学生数据、学校信息或凭证；脚本从不读取或打印 cookie。演示数据完全虚构。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WORKFLOW ======================= -->
+<section class="section dark" id="workflow">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Workflow</span>
+      <h2>八步，完成一次<br>完整而可靠的批阅。</h2>
+      <p>从扫码到两份 Excel，每一步都有对应的子命令、数据落盘与校验点。只读操作与唯一写入点清晰分离。</p>
+    </div>
+    <div class="workflow-frame reveal">
+      <img src="assets/workflow.png" alt="八步工作流程：扫码登录、pull、批阅、submit、sync+verify、fetch-exam-details、export-subjective、export-midterm" loading="lazy">
+    </div>
+    <div class="workflow-notes">
+      <div class="w-note reveal"><div class="k">Read-only</div><h4>只读 6 个命令</h4><p>pull / sync / verify / fetch-exam-details / export-subjective / export-midterm，随时可重跑。</p></div>
+      <div class="w-note reveal d1"><div class="k">Write</div><h4>唯一写入点</h4><p>只有 <code>submit --apply</code> 会写入雨课堂，默认 dry-run 先校验；重复提交即覆盖更新。</p></div>
+      <div class="w-note reveal d2"><div class="k">Output</div><h4>规范 Excel 输出</h4><p>openpyxl 生成，带边框、冻结窗格、自动筛选与条件底色；合计口径自动断言。</p></div>
+    </div>
+    <div class="cmd-cloud reveal">
+      <code>pull</code><code>submit --apply</code><code>sync</code><code>verify</code><code>fetch-exam-details</code><code>export-subjective</code><code>export-midterm</code>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DATA ======================= -->
+<section class="section" id="data">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Analytics</span>
+      <h2>一次真实批阅的<br>数据切面。</h2>
+      <p>以下为一次真实《面向对象程序设计》期中考试的聚合统计（已脱敏，不含任何个人成绩）。128 人、30 题、满分 100。</p>
+    </div>
+
+    <div class="data-stats">
+      <div class="d-stat reveal"><div class="num"><span data-count="84.38" data-decimals="2">0</span></div><div class="lbl">总分均分 / 100</div><div class="trend">128 人 · 127 人交卷</div></div>
+      <div class="d-stat reveal d1"><div class="num"><span data-count="94.5" data-decimals="1">0</span><small>%</small></div><div class="lbl">及格率（≥ 60 分）</div><div class="trend">121 / 128 人</div></div>
+      <div class="d-stat reveal d2"><div class="num"><span data-count="59">0</span><small>人</small></div><div class="lbl">总分 90 分及以上</div><div class="trend">优秀率 46.1%</div></div>
+      <div class="d-stat reveal d3"><div class="num"><span data-count="2">0</span><small>人</small></div><div class="lbl">总分满分 100</div><div class="trend neutral">客观均分 53.03 / 60</div></div>
+    </div>
+
+    <div class="charts">
+      <!-- Chart A -->
+      <div class="chart-card span-7 reveal">
+        <h3>各题型平均得分率</h3>
+        <div class="sub">均分 / 满分 · 全体 128 人（含缺考 1 人）</div>
+        <div class="bar-list">
+          <div class="bar-row"><span class="bl">单选题</span><span class="bar-track"><i class="bar-fill c1" style="--w:88.3%"></i></span><span class="bv"><b>35.33</b> / 40</span></div>
+          <div class="bar-row"><span class="bl">填空题</span><span class="bar-track"><i class="bar-fill c2" style="--w:88.5%"></i></span><span class="bv"><b>17.70</b> / 20</span></div>
+          <div class="bar-row"><span class="bl">基本</span><span class="bar-track"><i class="bar-fill c3" style="--w:91.2%"></i></span><span class="bv"><b>9.12</b> / 10</span></div>
+          <div class="bar-row"><span class="bl">程序阅读</span><span class="bar-track"><i class="bar-fill c4" style="--w:78.3%"></i></span><span class="bv"><b>7.83</b> / 10</span></div>
+          <div class="bar-row"><span class="bl">综合程序设计</span><span class="bar-track"><i class="bar-fill c5" style="--w:72.0%"></i></span><span class="bv"><b>14.40</b> / 20</span></div>
+        </div>
+        <p class="chart-note">客观题得分率 88.4%，主观题得分率 78.4%；综合程序设计是本次区分度最高的题型。</p>
+      </div>
+
+      <!-- Chart B -->
+      <div class="chart-card span-5 reveal d1">
+        <h3>试卷结构</h3>
+        <div class="sub">满分 100 分 · 共 30 题</div>
+        <div class="donut-wrap">
+          <div class="donut-hole"><div class="donut"></div><div class="donut-center"><span class="big">100</span><span class="sm">分 · 30 题</span></div></div>
+          <div class="legend">
+            <div class="li"><span class="dot" style="background:#0a84ff"></span><div><b>单选题 · 40 分</b><span>20 题 × 2 分</span></div></div>
+            <div class="li"><span class="dot" style="background:#32ade6"></span><div><b>填空题 · 20 分</b><span>7 题（2/2/2/4/2/6/2）</span></div></div>
+            <div class="li"><span class="dot" style="background:#ff9f0a"></span><div><b>主观题 · 40 分</b><span>基本 10 + 阅读 10 + 设计 20</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart C -->
+      <div class="chart-card span-7 reveal">
+        <h3>总分分布（128 人）</h3>
+        <div class="sub">各分数段人数 · 最高 100 · 最低 0</div>
+        <div class="vchart vchart-colors">
+          <div class="vcol"><span class="vval">7</span><span class="vbar c-red" style="--h:11.9%"></span><span class="vlab">&lt; 60 <span class="vpct">5.5%</span></span></div>
+          <div class="vcol"><span class="vval">10</span><span class="vbar c-orange" style="--h:16.9%"></span><span class="vlab">60–69 <span class="vpct">7.8%</span></span></div>
+          <div class="vcol"><span class="vval">14</span><span class="vbar c-yellow" style="--h:23.7%"></span><span class="vlab">70–79 <span class="vpct">10.9%</span></span></div>
+          <div class="vcol"><span class="vval">38</span><span class="vbar c-blue" style="--h:64.4%"></span><span class="vlab">80–89 <span class="vpct">29.7%</span></span></div>
+          <div class="vcol"><span class="vval">59</span><span class="vbar c-green" style="--h:100%"></span><span class="vlab">90–100 <span class="vpct">46.1%</span></span></div>
+        </div>
+      </div>
+
+      <!-- Chart D -->
+      <div class="chart-card span-5 reveal d1">
+        <h3>主观题满分人数（127 名考生）</h3>
+        <div class="sub">满分率 = 该题满分人数 / 交卷人数</div>
+        <div class="bar-list" style="margin-top:20px">
+          <div class="bar-row"><span class="bl">基本</span><span class="bar-track"><i class="bar-fill c3" style="--w:70.9%"></i></span><span class="bv"><b>90</b> 人 · 70.9%</span></div>
+          <div class="bar-row"><span class="bl">程序阅读</span><span class="bar-track"><i class="bar-fill c4" style="--w:61.4%"></i></span><span class="bv"><b>78</b> 人 · 61.4%</span></div>
+          <div class="bar-row"><span class="bl">综合设计</span><span class="bar-track"><i class="bar-fill c5" style="--w:19.7%"></i></span><span class="bv"><b>25</b> 人 · 19.7%</span></div>
+        </div>
+        <p class="chart-note">同时：单选 40 人满分 · 填空 32 人满分 · 总分 100 分 2 人。</p>
+      </div>
+    </div>
+
+    <p class="data-note">数据来源：一次真实期中批阅（2026 秋，课程《面向对象程序设计》）的聚合结果，已脱敏，不含任何个人身份信息。</p>
+  </div>
+</section>
+
+<!-- ======================= RUBRIC ======================= -->
+<section class="section" id="rubric">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Rubric &amp; Comment</span>
+      <h2>评分有据，<br>评语有温度。</h2>
+      <p>口径写在文档里，评语写在学生心里。偏高分的宽容尺度 + 具体的专业反馈 + 一句鼓励。</p>
+    </div>
+    <div class="rubric-grid">
+      <div class="rubric-card reveal">
+        <h3>分档锚点</h3>
+        <div class="tip">宽严有度：小语法错误容忍，结构缺失与核心概念错误按差距扣分。</div>
+        <div class="r-item">
+          <div class="r-head"><span class="nm">基本</span><span class="pts">10 分</span></div>
+          <p>概念 5 分（同一作用域 / 同名 / 参数列表不同 / 编译器匹配）+ 两个 <b>swap</b> 重载 5 分（引用版 + 指针版）。</p>
+          <div class="r-chips"><span>满分 10</span><span>少一个版本 → 8</span><span>漏函数名 → 9</span><span>传值交换扣分</span><span>空白 → 0</span></div>
+        </div>
+        <div class="r-item">
+          <div class="r-head"><span class="nm">程序阅读</span><span class="pts">10 分</span></div>
+          <p>逐行核对 8 行输出：3 行构造 + <b>60 50 30 10</b> + 3 行析构；<code>~</code> 写成 <code>-</code>、漏 <code>+</code>、错别字可宽容。</p>
+          <div class="r-chips"><span>漏中间输出 → 7</span><span>数值错 → 6</span><span>只写输出行 → 4</span><span>顺序乱 → 1–4</span></div>
+        </div>
+        <div class="r-item">
+          <div class="r-head"><span class="nm">综合程序设计</span><span class="pts">20 分</span></div>
+          <p>普通构造 4 + 深拷贝 4 + 修改 3 + 友元比较「元素和」5 + 析构 3；<b>非空白最低 5 分</b>。</p>
+          <div class="r-chips"><span>完整 → 20</span><span>个别笔误 → 18–19</span><span>缺 1 接口 → 15–17</span><span>仅框架 → 6–10</span></div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="quote-big">
+          <div class="q-label">满分评语 · 统一口径</div>
+          <div class="q-text">作答很好，再接再厉！</div>
+          <div class="q-sub">全卷所有满分答卷使用同一句，便于批量核对</div>
+        </div>
+        <div class="bubble"><span class="b-tag">非满分</span>整体输出正确；第二个对象是拷贝构造，应输出「+拷贝构造函数被调用」，注意区分，加油！</div>
+        <div class="bubble"><span class="b-tag orange">非满分</span>构造、深拷贝、修改与析构都完整；友元比较函数只有声明没有定义，补上「分别求元素和再比较」的实现即可，加油！</div>
+        <div class="bubble"><span class="b-tag">空白卷</span>本题未作答，课后对照程序把入栈 / 出栈过程模拟一遍，加油！</div>
+        <p class="formula"><b>写法公式：</b>【肯定 / 点出问题】＋【具体缺什么、错在哪、怎么改】＋【鼓励】，30–90 字。详见 <a href="https://github.com/tsingke/ykt-grading/blob/main/references/comment_templates.md" target="_blank" rel="noopener">comment_templates.md</a>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GALLERY ======================= -->
+<section class="section" id="gallery" style="background:#fff">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Preview</span>
+      <h2>表格，也可以很讲究。</h2>
+      <p>深蓝表头、冻结窗格、自动筛选、红 / 黄 / 浅绿条件底色。点击任意图片可放大查看（演示数据）。</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot g-span-7 reveal" style="margin:0">
+        <img src="assets/preview-midterm.png" alt="期中成绩总表：按班级学号，含单选题、填空题、各主观题、小计与总分" loading="lazy">
+        <figcaption class="cap"><span><b>期中成绩总表</b> · 按班级 → 学号排序，含各题型得分与总分</span><span class="zoom">点击放大 ⤢</span></figcaption>
+      </figure>
+      <div class="g-span-5 g-stack">
+        <figure class="shot reveal d1" style="margin:0">
+          <img src="assets/preview-subjective.png" alt="主观题批阅成绩表：含重点学生标注" loading="lazy">
+          <figcaption class="cap"><span><b>主观题批阅成绩表</b> · 红 / 黄 / 绿标注</span><span class="zoom">点击放大 ⤢</span></figcaption>
+        </figure>
+      </div>
+      <figure class="shot g-span-5 reveal" style="margin:0">
+        <img src="assets/preview-class-stats.png" alt="按班级统计：各班各题型均分、总分均分、及格率" loading="lazy">
+        <figcaption class="cap"><span><b>按班级统计</b> · 各班各题型均分、及格率与 90+ 人数</span><span class="zoom">点击放大 ⤢</span></figcaption>
+      </figure>
+      <figure class="shot g-span-7 reveal d1" style="margin:0">
+        <img src="assets/preview-type-stats.png" alt="题型统计：满分、均分、最高最低、满分人数、得分率" loading="lazy">
+        <figcaption class="cap"><span><b>题型统计</b> · 满分 / 均分 / 最高最低 / 满分人数 / 得分率</span><span class="zoom">点击放大 ⤢</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= QUICKSTART ======================= -->
+<section class="section dark" id="quickstart">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Quickstart</span>
+      <h2>三步，开始第一次批阅。</h2>
+      <p>安装到 Claude Code 后，用一句话发起；或者直接命令行运行。需要 agent-browser 与 Python 3.10+（openpyxl）。</p>
+    </div>
+    <div class="qs-grid">
+      <div class="qs-steps reveal">
+        <div class="qs-step"><span class="n">1</span><div><h4>安装为 Claude Code Skill</h4><p>克隆仓库并链接到 <code>~/.claude/skills/ykt-grading</code>，Claude 会自动发现。</p></div></div>
+        <div class="qs-step"><span class="n">2</span><div><h4>打开批改页并扫码</h4><p>让 agent-browser 打开主观题批改页，用微信或雨课堂 APP 扫码登录一次。</p></div></div>
+        <div class="qs-step"><span class="n">3</span><div><h4>和 Claude 说一句话</h4><p>给出批改页链接和你的评分规则；Claude 完成拉卷、批阅、提交、核验，并导出两份 Excel 成绩表。</p></div></div>
+        <p class="qs-extra">没有账号也可以先试离线演示：仓库自带虚构数据，直接跑 <code>export-midterm</code> 查看生成效果。</p>
+      </div>
+      <div class="terminal reveal d1">
+        <div class="term-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <div class="term-tabs" role="tablist">
+            <button class="term-tab active" data-tab="t1" role="tab" aria-selected="true">Claude 对话</button>
+            <button class="term-tab" data-tab="t2" role="tab" aria-selected="false">CLI 流程</button>
+            <button class="term-tab" data-tab="t3" role="tab" aria-selected="false">离线演示</button>
+          </div>
+        </div>
+        <div class="term-body">
+          <button class="copy-btn" data-copy>复制</button>
+          <div class="tab-pane active" id="t1"><pre><span class="cmt"># 在 Claude Code 里这样对它说</span>
+帮我批阅雨课堂这份期中试卷：
+<span class="str">https://changjiang.yuketang.cn/subject?type=7&amp;classroom=&lt;班级ID&gt;&amp;exam_id=&lt;考试ID&gt;&amp;university_id=&lt;学校ID&gt;</span>
+满分评语用「作答很好，再接再厉！」，非满分写简洁专业评语并鼓励；
+批完导出主观题批阅成绩表和期中成绩表。</pre></div>
+          <div class="tab-pane" id="t2"><pre><span class="cmt"># 1) 登录会话</span>
+<span class="cmd">export</span> AGENT_BROWSER_SESSION="yuketang-grade"
+<span class="cmd">agent-browser open</span> <span class="str">"https://changjiang.yuketang.cn/subject?type=7&amp;classroom=&lt;cid&gt;&amp;exam_id=&lt;eid&gt;&amp;university_id=&lt;uid&gt;"</span>
+
+<span class="cmt"># 2) 拉取 → 批阅 → 提交 → 同步核验</span>
+<span class="cmd">python</span> scripts/ytgrade.py pull <span class="arg">--classroom &lt;cid&gt; --exam &lt;eid&gt; --university &lt;uid&gt;</span> <span class="arg">--names</span> <span class="str">"基本,程序阅读,综合程序设计"</span>
+<span class="cmd">python</span> scripts/ytgrade.py submit ... <span class="arg">--grading grading.json --apply</span>
+<span class="cmd">python</span> scripts/ytgrade.py sync ... &amp;&amp; python scripts/ytgrade.py verify ... <span class="arg">--grading grading.json</span>
+
+<span class="cmt"># 3) 导出两份 Excel</span>
+<span class="cmd">python</span> scripts/ytgrade.py export-subjective ... <span class="arg">--out</span> 主观题批阅成绩表.xlsx
+<span class="cmd">python</span> scripts/ytgrade.py fetch-exam-details ...
+<span class="cmd">python</span> scripts/ytgrade.py export-midterm ... <span class="arg">--out</span> 期中考试成绩表.xlsx</pre></div>
+          <div class="tab-pane" id="t3"><pre><span class="cmt"># 无需登录：用虚构演示数据直接生成演示表格</span>
+<span class="cmd">python</span> scripts/ytgrade.py export-midterm <span class="arg">--classroom DEMO --exam DEMO --university DEMO</span> \
+  <span class="arg">--workdir</span> examples/demo_data <span class="arg">--class-order</span> <span class="str">"计科2501,计科2502,软工2501"</span> \
+  <span class="arg">--names</span> <span class="str">"基本,程序阅读,综合程序设计"</span> <span class="arg">--out</span> /tmp/demo_midterm.xlsx
+
+<span class="cmd">python</span> scripts/ytgrade.py export-subjective <span class="arg">--classroom DEMO --exam DEMO --university DEMO</span> \
+  <span class="arg">--workdir</span> examples/demo_data <span class="arg">--names</span> <span class="str">"基本,程序阅读,综合程序设计"</span> <span class="arg">--out</span> /tmp/demo_subjective.xlsx</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>常见问题。</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details open>
+        <summary>提交接口返回 success，但评语是空的？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans"><p><code>POST /v/exam/correct_subj</code> 必须同时带 <code>comment.content</code>、<code>remark</code> 和 <code>teacher_score</code>，其中 <code>remark</code> 才是评语落库字段。本项目的 <code>submit</code> 已内置正确 payload，无需手写请求。</p></div>
+      </details>
+      <details>
+        <summary>抓取逐题得分时报 ERR_HTTP_RESPONSE_CODE_FAILURE？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans"><p><code>access_token</code> 返回的跳转链接一次性且短时效，必须「每生：实时申请 → 立即打开 → 取结果 → 回主域」。<code>fetch-exam-details</code> 已按此实现；预先批量申请很多 token 会过期。</p></div>
+      </details>
+      <details>
+        <summary>改完分后导出的总分 / 题型合计对不上？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans"><p><code>/v/exam/stats/user</code> 的 <code>score</code> 有缓存滞后。先 <code>sync</code> 重新拉取，再 <code>fetch-exam-details --force</code>；导出脚本会自动断言「客观小计 + 主观小计 = 总分」并指出不一致的学生。</p></div>
+      </details>
+      <details>
+        <summary>老师中途手动改了分，会被覆盖吗？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans"><p>不会。<code>sync</code> 之后所有导出数据都取自后台最新 <code>corrections.json</code>。不要再拿本地 <code>grading.json</code> 提交覆盖即可。</p></div>
+      </details>
+      <details>
+        <summary>为什么不用页面上的「极速打分」？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans"><p>页面在关闭题干弹窗 / 切换题目时会自动提交默认分（曾误触把第一位同学的默认满分写进去），且上百份逐份点击效率低。接口直接提交可校验、可重复覆盖、可批量。</p></div>
+      </details>
+      <details>
+        <summary>能用于期末考试或其他课程吗？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans"><p>可以。接口与脚本按 <code>classroom_id / exam_id / problem_id</code> 参数化，不绑定具体课程；评分口径与评语规范按当期题目替换 <code>references/grading_rubric.md</code>、<code>references/comment_templates.md</code> 即可。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= AUTHOR ======================= -->
+<section class="section" id="author" style="padding-top:20px">
+  <div class="container">
+    <div class="author-wrap reveal">
+      <div class="author-main">
+        <img class="author-avatar" src="assets/author.png" alt="张庆科 头像" loading="lazy">
+        <div class="author-info">
+          <h3>张庆科</h3>
+          <div class="role">《面向对象程序设计》课程教师 · ykt-grading 作者</div>
+          <div class="links">
+            <a href="https://github.com/tsingke" target="_blank" rel="noopener">GitHub @tsingke</a>
+            <a href="https://github.com/tsingke/ykt-grading" target="_blank" rel="noopener">项目仓库</a>
+            <a href="https://github.com/tsingke/ykt-grading/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+          </div>
+        </div>
+      </div>
+      <div class="author-badge">
+        <div><span class="v">v1.0.0</span></div>
+        <div><b>制作信息</b> · 2026-12</div>
+        <div>由真实课堂期中批阅流程沉淀并脱敏开源</div>
+        <div>仓库与演示数据不含任何学生个人信息</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="container">
+    <span class="fbrand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0a84ff"/><path d="M18 34l10 10 18-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ykt-grading
+    </span>
+    <div class="flinks">
+      <a href="https://github.com/tsingke/ykt-grading" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/tsingke/ykt-grading/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/tsingke/ykt-grading/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      <a href="https://github.com/tsingke/ykt-grading/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </div>
+    <div>© 2026 张庆科 (tsingke) · MIT License</div>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="close" id="lightboxClose" aria-label="关闭">✕</button>
+  <img id="lightboxImg" src="" alt="放大的表格预览">
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
